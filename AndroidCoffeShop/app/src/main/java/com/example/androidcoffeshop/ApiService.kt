@@ -1,5 +1,6 @@
 package com.example.androidcoffeshop
 
+import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
@@ -13,6 +14,10 @@ data class CartUpdateRequest(
     val product: Int
 )
 
+data class CartResponse(
+    val total_price: Double
+)
+
 interface ApiService {
     @GET("product_list/")
     suspend fun getProducts(): List<Product>
@@ -20,15 +25,17 @@ interface ApiService {
     @GET("category_list/")
     suspend fun getCategories(): List<Category>
 
-    @GET("cart_list/")
+    @GET("cart_item/")
     suspend fun getCart(): List<Cart>
 
-    @PUT("cart_list/{id}/")
+    @GET("cart_item/5/")
+    suspend fun getFullCartPrice(): Call<CartResponse>
+    @PUT("cart_item/{id}/")
     suspend fun addCount(@Path("id") id: Int, @Body request: CartUpdateRequest): List<Cart> // Fixed return type
 
-    @PUT("cart_list/{id}/")
+    @PUT("cart_item/{id}/")
     suspend fun subCount(@Path("id") id: Int, @Body request: CartUpdateRequest): List<Cart> // Fixed return type
 
-    @DELETE("cart_list/{id}/")
+    @DELETE("cart_item/{id}/")
     suspend fun delCount(@Path("id") id: Int): Void // Removed Call<Void> and used proper return type
 }

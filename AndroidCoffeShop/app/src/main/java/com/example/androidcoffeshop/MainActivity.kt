@@ -37,12 +37,12 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun Navigation() {
     val navController = rememberNavController()
-    NavHost(navController = navController, startDestination = "Screen4") {
+    NavHost(navController = navController, startDestination = "Screen5") {
 
         composable("Screen2") {
             Screen2(
                 navToScreen3  = { id -> navController.navigate("Screen3/$id") },
-                navToScreen4 = { navController.navigate("Screen4") } // Corrected navigation
+                navToScreen4 = { navController.navigate("Screen5") } // Corrected navigation
             )
         }
 
@@ -57,10 +57,12 @@ fun Navigation() {
             )
         }
 
-        composable("Screen4") {
-            Screen4 {
+        composable("Screen5") {
+            Screen5 {
                 navController.navigate("Screen2")
             }
         }
+
+
     }
 }

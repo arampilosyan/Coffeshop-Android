@@ -50,7 +50,7 @@ import com.example.androidcoffeshop.ui.theme.C1
 
 @SuppressLint("UnrememberedMutableState")
 @Composable
-fun Screen4(
+fun Screen6(
     productsViewModel: ProductsViewModel = viewModel(),
     cartViewModel: CartViewModel = viewModel(),
     navToScreen2: () -> Unit
